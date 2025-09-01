@@ -1,0 +1,55 @@
+<?php
+
+/**
+ * @file
+ * Implements hook_cron()
+ */
+
+use Drupal\node\Entity\Node;
+
+/**
+ * Deletes blog nodes created by 'guest_bloggers' users.
+ * that have a published date older than one year.
+ * This runs only once daily at 5 AM based on site timezone.
+ */
+function blogs_delete_cron() {
+
+  $current_time = \Drupal::time()->getCurrentTime();
+
+  // Get site timezone and current hour.
+  $site_timezone = \Drupal::config('system.date')->get('timezone.default');
+  $date = new \DateTime('now', new \DateTimeZone($site_timezone));
+  $hour = $date->format('H');
+
+  if ($hour != 5) {
+    return;
+  }
+
+  // Get user IDs of users with role 'guest_bloggers'.
+  $uids = \Drupal::entityQuery('user')
+    ->condition('status', 1)
+    ->condition('roles', 'guest_bloggers')
+    ->execute();
+
+  if (empty($uids)) {
+    return;
+  }
+
+  $one_year_ago = date('Y-m-d', strtotime('-1 year', $current_time));
+
+  // Finds blog nodes by selected users with published date older than one year.
+  $nids = \Drupal::entityQuery('node')
+    ->condition('type', 'blogs')
+    ->condition('uid', $uids, 'IN')
+    ->condition('field_published_date', $one_year_ago, '<')
+    ->accessCheck(TRUE)
+    ->execute();
+
+  // Load and delete each node.
+  if (!empty($nids)) {
+    $nodes = Node::loadMultiple($nids);
+    foreach ($nodes as $node) {
+      $node->delete();
+    }
+  }
+}

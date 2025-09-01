@@ -1,0 +1,18 @@
+uuid: bea7a012-b4cf-4404-9d08-c1b2aabf385a
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: Blogs
+type: blogs
+description: 'Used to store blogs.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

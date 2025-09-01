@@ -1,0 +1,17 @@
+uuid: a00798fe-e342-4bb2-a5ab-47d106802474
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.blogs
+  module:
+    - node
+id: bloggers
+label: Bloggers
+weight: 4
+is_admin: null
+permissions:
+  - 'create blogs content'
+  - 'delete own blogs content'
+  - 'edit own blogs content'
+  - 'view blogs revisions'

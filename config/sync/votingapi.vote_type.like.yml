@@ -1,0 +1,13 @@
+uuid: 1be6065a-ae73-4b57-8eda-0a7935a1a755
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - like_and_dislike
+_core:
+  default_config_hash: t-2hQleHC6E274OBNGFY7kjmq1LNW3VCYpj7htcgidc
+id: like
+label: 'Like vote'
+value_type: points
+description: 'A like vote, for positive reviews.'

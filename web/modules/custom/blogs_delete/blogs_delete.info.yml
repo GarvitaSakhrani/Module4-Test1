@@ -1,0 +1,5 @@
+name: Blogs Delete
+description: Deletes old blogs by Guest Bloggers every day at 5 AM.
+type: module
+core_version_requirement: ^10 || ^11
+package: Custom
