@@ -9,6 +9,8 @@ use Drupal\node\Entity\Node;
 
 /**
  * Controller for Blog API.
+ *
+ * Provides an API endpoint to expose blog nodes with optional filters.
  */
 class BlogApiController extends ControllerBase {
 
@@ -23,6 +25,7 @@ class BlogApiController extends ControllerBase {
       ->condition('status', 1)
       ->accessCheck(TRUE);
 
+    // Filter by date range if enabled and parameters provided.
     if ($config->get('enable_date_range')) {
       $start_date = $request->query->get('start_date');
       $end_date = $request->query->get('end_date');
@@ -41,6 +44,7 @@ class BlogApiController extends ControllerBase {
       }
     }
 
+    // Filter by authors if enabled and parameter provided.
     if ($config->get('enable_author_filter')) {
       $authors = $request->query->get('authors');
       if ($authors) {
@@ -49,6 +53,7 @@ class BlogApiController extends ControllerBase {
       }
     }
 
+    // Filter by tags if enabled and parameter provided.
     if ($config->get('enable_tag_filter')) {
       $tags = $request->query->get('tags');
       if ($tags) {
@@ -62,6 +67,7 @@ class BlogApiController extends ControllerBase {
 
     $data = [];
 
+    // Prepare data array for JSON response.
     foreach ($nodes as $node) {
       $item = [
         'nid' => $node->id(),

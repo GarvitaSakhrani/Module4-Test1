@@ -11,14 +11,17 @@ use Drupal\Core\Form\FormStateInterface;
 class BlogApiSettingsForm extends ConfigFormBase {
 
   /**
-   * Function used to return Form Id
+   * Function used to return Form Id.
+   *
+   * @return string
+   *   The form ID.
    */
   public function getFormId() {
     return 'blogs_expose_settings_form';
   }
 
   /**
-   * Function  to return config
+   * Function  to return config.
    */
   protected function getEditableConfigNames() {
     return ['blogs_expose.settings'];
@@ -26,9 +29,14 @@ class BlogApiSettingsForm extends ConfigFormBase {
 
   /**
    * Function containing form fields.
+   *
    * @param array Form
-   * Form array
-   * @param FormStateInterface object
+   *   The Form array
+   * @param \Drupal\Core\Form\FormStateInterface object
+   *   The current state of Form
+   *
+   * @return array
+   *   The form structure.
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
     $config = $this->config('blogs_expose.settings');
@@ -58,7 +66,7 @@ class BlogApiSettingsForm extends ConfigFormBase {
   }
 
   /**
-   * Function to submit configurations
+   * Function to submit configurations.
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
     $this->config('blogs_expose.settings')

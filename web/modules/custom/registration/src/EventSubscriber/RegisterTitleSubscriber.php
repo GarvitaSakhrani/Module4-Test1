@@ -7,7 +7,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 
 /**
- *
+ * RegisterTitleSubscriber created to modify title of register user page.
  */
 class RegisterTitleSubscriber implements EventSubscriberInterface {
 

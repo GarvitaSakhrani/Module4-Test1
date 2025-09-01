@@ -20,10 +20,14 @@
         "drupal/core-composer-scaffold": "^10.5",
         "drupal/core-project-message": "^10.5",
         "drupal/core-recommended": "^10.5",
+        "drupal/flag": "^5.0",
+        "drupal/like": "^2.0",
+        "drupal/like_and_dislike": "^2.0",
         "drupal/one_time_password": "^1.1",
         "drupal/otp": "^1.1",
         "drupal/readmore": "^2.0@alpha",
         "drupal/smtp": "^1.4",
+        "drupal/votingapi": "3.x-dev",
         "drush/drush": "^12.5"
     },
     "conflict": {

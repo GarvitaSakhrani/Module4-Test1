@@ -8,6 +8,7 @@ dependencies:
     - comment
     - contact
     - filter
+    - like_and_dislike
     - search
     - system
 _core:
@@ -20,5 +21,8 @@ permissions:
   - 'access comments'
   - 'access content'
   - 'access site-wide contact form'
+  - 'add or remove dislike votes on blogs of node'
+  - 'add or remove like votes on blogs of node'
+  - 'add or remove vote votes on blogs of node'
   - 'search content'
   - 'use text format restricted_html'
