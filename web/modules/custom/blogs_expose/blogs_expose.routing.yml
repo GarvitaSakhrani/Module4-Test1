@@ -1,0 +1,16 @@
+blogs_expose.blog_api:
+  path: '/api/blogs'
+  defaults:
+    _controller: '\Drupal\blogs_expose\Controller\BlogApiController::getAllBlogs'
+    _title: 'Blogs API'
+  methods: [GET]
+  requirements:
+    _permission: 'access content'
+  
+blogs_expose.settings_form:
+  path: '/admin/config/blogs_expose/settings'
+  defaults:
+    _form: '\Drupal\blogs_expose\Form\BlogApiSettingsForm'
+    _title: 'Blog API Settings'
+  requirements:
+    _permission: 'administer site configuration'

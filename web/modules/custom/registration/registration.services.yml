@@ -1,0 +1,5 @@
+services:
+  registration.route_title_subscriber:
+    class: Drupal\registration\EventSubscriber\RegisterTitleSubscriber
+    tags:
+      - { name: event_subscriber }

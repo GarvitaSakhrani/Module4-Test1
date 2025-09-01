@@ -1,0 +1,5 @@
+name: Registration
+description: Modifies the title for registration page.
+type: module
+package: Custom
+core_version_requirement: ^10 || ^11
