@@ -1,0 +1,33 @@
+uuid: 5c9aa493-b44d-4515-9dfc-b3e671cfa4ee
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_tags
+    - node.type.blogs
+    - taxonomy.vocabulary.tags
+  content:
+    - 'taxonomy_term:tags:36c3f4d4-40da-4ca8-8b90-e9433183cb9b'
+id: node.blogs.field_tags
+field_name: field_tags
+entity_type: node
+bundle: blogs
+label: Tags
+description: 'Enter a comma-separated list. For example: Amsterdam, Mexico City, "Cleveland, Ohio"'
+required: true
+translatable: false
+default_value:
+  -
+    target_uuid: 36c3f4d4-40da-4ca8-8b90-e9433183cb9b
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      tags: tags
+    sort:
+      field: _none
+      direction: asc
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

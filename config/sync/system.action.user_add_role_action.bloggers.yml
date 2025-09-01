@@ -1,0 +1,14 @@
+uuid: 0bd5b0c5-7072-46ab-8ee6-39b47d95b56a
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.bloggers
+  module:
+    - user
+id: user_add_role_action.bloggers
+label: 'Add the Bloggers role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: bloggers

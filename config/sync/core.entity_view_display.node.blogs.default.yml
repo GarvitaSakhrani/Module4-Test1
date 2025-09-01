@@ -1,0 +1,54 @@
+uuid: c0c774a7-bf50-4cd7-a1c1-6ee2e3f0975d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.blogs.body
+    - field.field.node.blogs.field_published_date
+    - field.field.node.blogs.field_tags
+    - node.type.blogs
+  module:
+    - datetime
+    - readmore
+    - user
+id: node.blogs.default
+targetEntityType: node
+bundle: blogs
+mode: default
+content:
+  body:
+    type: readmore
+    label: hidden
+    settings:
+      trim_length: 50
+      trim_on_break: false
+      show_readmore: true
+      show_readless: true
+      ellipsis: true
+      wordsafe: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_published_date:
+    type: datetime_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: olivero_medium
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_tags:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden: {  }
